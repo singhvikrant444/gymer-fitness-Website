@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GYMER PULL – Health & Fitness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #ffffff;
+      --text: #0b1020;
+      --muted: #566178;
+      --brand: #0ea5e9; /* cyan-ish accent */
+      --ok: #16a34a;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --card: #ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; 
+      color:var(--text); background:var(--bg); line-height:1.6; 
+    }
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(8px);
+      background:rgba(255,255,255,.8); border-bottom:1px solid rgba(0,0,0,.06);
+    }
+    .container{max-width:1100px; margin:0 auto; padding:0 20px}
+    .row{display:flex; align-items:center; justify-content:space-between}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px}
+    .brand span.logo{display:inline-grid; place-items:center; width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg,#e0f2fe,#f0f9ff); border:1px solid #e5eef9}
+    nav a{color:var(--text); text-decoration:none; margin:0 10px; font-weight:600}
+    nav a:hover{color:var(--brand)}
+
+    /* Hero */
+    .hero{position:relative; min-height:70vh; display:grid; place-items:center; text-align:center; color:#0b1020}
+    .hero::before{
+      content:""; position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2940&auto=format&fit=crop') center/cover no-repeat; filter:grayscale(30%) brightness(.8);
+    }
+    .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(255,255,255,.85), rgba(255,255,255,.92) 40%, rgba(255,255,255,1))}
+    .hero > .content{position:relative; z-index:1; padding:40px 20px}
+    .hero h1{font-size: clamp(32px, 6vw, 64px); margin:0 0 10px; font-weight:800}
+    .hero p{margin:0 auto 24px; max-width:700px; color:#1f2937}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius:999px; border:1px solid #e5eef9; background:#fff; box-shadow:var(--shadow); font-weight:700; color:var(--text); text-decoration:none}
+    .btn.primary{background:var(--brand); color:white; border-color:transparent}
+
+    /* Sections */
+    section{padding:64px 0}
+    h2{font-size: clamp(24px, 3vw, 36px); margin:0 0 16px; letter-spacing:.2px}
+    .sub{color:var(--muted); margin:0 0 24px}
+
+    /* Cards & grids */
+    .grid{display:grid; gap:20px}
+    .grid-2{grid-template-columns: repeat(2, minmax(0,1fr))}
+    .grid-3{grid-template-columns: repeat(3, minmax(0,1fr))}
+    @media (max-width: 900px){ .grid-2,.grid-3{grid-template-columns:1fr} }
+    .card{background:var(--card); border:1px solid #edf2fb; border-radius:20px; box-shadow:var(--shadow)}
+    .card .pad{padding:20px}
+
+    /* Tabs */
+    .tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px}
+    .tab{border:1px solid #e5eef9; background:#fff; padding:10px 14px; border-radius:999px; cursor:pointer; font-weight:700}
+    .tab.active{background:var(--brand); color:#fff; border-color:transparent}
+
+    /* Tables */
+    table{width:100%; border-collapse:collapse}
+    th,td{padding:12px; border-bottom:1px solid #eef2f7; text-align:left}
+    th{background:#f8fafc; font-weight:800}
+
+    /* Inputs */
+    .row.gap{gap:12px}
+    input, select, button{font-family:inherit}
+    .input, .select{width:100%; padding:12px 14px; border-radius:12px; border:1px solid #e3e8f3; background:#fff}
+    .pill{padding:8px 12px; border-radius:999px; background:#f1f5f9; border:1px solid #e2e8f0}
+    .actions{display:flex; gap:10px; flex-wrap:wrap}
+    .btn.small{padding:8px 12px; font-weight:700; border-radius:12px}
+
+    /* Exercise cards */
+    .exercise{display:grid; grid-template-columns:140px 1fr; gap:16px; align-items:center}
+    .exercise img{width:100%; height:100px; object-fit:cover; border-radius:14px; border:1px solid #e5eef9}
+    .badge{display:inline-flex; align-items:center; gap:6px; font-weight:700; padding:6px 10px; border-radius:999px; background:#f1f5f9; border:1px solid #e2e8f0}
+
+    /* Footer */
+    footer{padding:40px 0; border-top:1px solid #eef2f7; color:var(--muted)}
+
+    /* Utility */
+    .mt-20{margin-top:20px}
+    .mt-10{margin-top:10px}
+    .center{display:grid; place-items:center}
+    .right{margin-left:auto}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container row" style="height:66px">
+      <div class="brand">
+        <span class="logo">💪</span>
+        <div>GYMER <span style="color:var(--brand)">PULL</span></div>
+      </div>
+      <nav>
+        <a href="#workouts">Workouts</a>
+        <a href="#diet">Diet Plan</a>
+        <a href="#calcs">Calculators</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero">
+    <div class="content">
+      <h1>Health & Fitness, Built For Pull Day</h1>
+      <p>Start on your Pull routine (back & biceps), follow a clean diet plan, and track protein & calories — all in one clean, white, image‑backed site.</p>
+      <div class="actions center">
+        <a class="btn primary" href="#workouts">Start With Pull Workouts</a>
+        <a class="btn" href="#calcs">Track Your Macros</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKOUTS -->
+  <section id="workouts">
+    <div class="container">
+      <h2>Daily Gym Workouts</h2>
+      <p class="sub">Push • Pull • Legs split. The site opens focused on <strong>Pull</strong> day.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab" data-tab="pull" aria-selected="true">Pull (Back & Biceps)</button>
+        <button class="tab" data-tab="push">Push (Chest, Shoulders, Triceps)</button>
+        <button class="tab" data-tab="legs">Legs (Quads, Hams, Glutes)</button>
+      </div>
+
+      <!-- PULL -->
+      <div class="card tab-panel" id="tab-pull" role="tabpanel">
+        <div class="pad grid">
+          <div class="exercise">
+            <img alt="Deadlift" src="https://images.unsplash.com/photo-1517963879433-6ad2b56f0d87?q=80&w=1887&auto=format&fit=crop"/>
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong>Deadlift</strong>
+                <span class="badge">3–5 sets × 3–6 reps</span>
+              </div>
+              <div class="sub">Posterior chain strength; warm up thoroughly.</div>
+            </div>
+          </div>
+          <div class="exercise">
+            <img alt="Pull-ups" src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf8?q=80&w=1887&auto=format&fit=crop"/>
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong>Pull-ups / Lat Pulldown</strong>
+                <span class="badge">4 sets × 6–12 reps</span>
+              </div>
+              <div class="sub">Full stretch, drive elbows down; add weight if needed.</div>
+            </div>
+          </div>
+          <div class="exercise">
+            <img alt="Barbell row" src="https://images.unsplash.com/photo-1598970434795-0c54fe7c0642?q=80&w=1974&auto=format&fit=crop"/>
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong>Barbell Row</strong>
+                <span class="badge">3–4 sets × 6–10 reps</span>
+              </div>
+              <div class="sub">Neutral spine; pull towards lower ribs.</div>
+            </div>
+          </div>
+          <div class="exercise">
+            <img alt="Seated cable row" src="https://images.unsplash.com/photo-1556906781-9a412961c28c?q=80&w=2070&auto=format&fit=crop"/>
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong>Seated Cable Row</strong>
+                <span class="badge">3 sets × 10–12 reps</span>
+              </div>
+              <div class="sub">Squeeze shoulder blades; control the eccentric.</div>
+            </div>
+          </div>
+          <div class="exercise">
+            <img alt="Face pull" src="https://images.unsplash.com/photo-1577223612430-2f75b06a1f9c?q=80&w=1974&auto=format&fit=crop"/>
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong>Face Pull</strong>
+                <span class="badge">3 sets × 12–15 reps</span>
+              </div>
+              <div class="sub">Rear delts & posture; elbows high.</div>
+            </div>
+          </div>
+          <div class="exercise">
+            <img alt="Dumbbell curl" src="https://images.unsplash.com/photo-1596357395104-5c3b9f1a4d99?q=80&w=1974&auto=format&fit=crop"/>
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong>Dumbbell Curl</strong>
+                <span class="badge">3 sets × 10–12 reps</span>
+              </div>
+              <div class="sub">Control; avoid swinging; full range.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PUSH -->
+      <div class="card tab-panel" id="tab-push" hidden>
+        <div class="pad grid">
+          <div class="exercise">
+            <img alt="Bench press" src="https://images.unsplash.com/photo-1517963879433-6ad2b56f0d87?q=80&w=1887&auto=format&fit=crop"/>
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong>Barbell Bench Press</strong>
+                <span class="badge">4 sets × 5–8 reps</span>
+              </div>
+              <div class="sub">Scapular retraction; slight arch; leg drive.</div>
+            </div>
+          </div>
+          <div class="exercise">
+            <img alt="Overhead press" src="https://images.unsplash.com/photo-1599050751796-9b9dbb6ebb0a?q=80&w=1887&auto=format&fit=crop"/>
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong>Overhead Press</strong>
+                <span class="badge">3 sets × 6–10 reps</span>
+              </div>
+              <div class="sub">Brace core; bar path straight.</div>
+            </div>
+          </div>
+          <div class="exercise">
+            <img alt="Incline DB press" src="https://images.unsplash.com/photo-1583454110551-21f2fa2ed9d5?q=80&w=1887&auto=format&fit=crop"/>
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong>Incline Dumbbell Press</strong>
+                <span class="badge">3 sets × 8–12 reps</span>
+              </div>
+              <div class="sub">Control tempo; avoid flaring elbows.</div>
+            </div>
+          </div>
+          <div class="exercise">
+            <img alt="Lateral raises" src="https://images.unsplash.com/photo-1545024500-c2a98f011a14?q=80&w=1887&auto=format&fit=crop"/>
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong>Lateral Raise</strong>
+                <span class="badge">3 sets × 12–15 reps</span>
+              </div>
+              <div class="sub">Soft elbows; raise to shoulder height.</div>
+            </div>
+          </div>
+          <div class="exercise">
+            <img alt="Triceps pushdown" src="https://images.unsplash.com/photo-1599050751796-9b9dbb6ebb0a?q=80&w=1887&auto=format&fit=crop"/>
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong>Triceps Pushdown</strong>
+                <span class="badge">3 sets × 10–12 reps</span>
+              </div>
+              <div class="sub">Elbows pinned; full lockout.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEGS -->
+      <div class="card tab-panel" id="tab-legs" hidden>
+        <div class="pad grid">
+          <div class="exercise">
+            <img alt="Back squat" src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?q=80&w=2070&auto=format&fit=crop"/>
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong>Back Squat</strong>
+                <span class="badge">4 sets × 5–8 reps</span>
+              </div>
+              <div class="sub">Depth below parallel; brace; drive up.</div>
+            </div>
+          </div>
+          <div class="exercise">
+            <img alt="Romanian deadlift" src="https://images.unsplash.com/photo-1517963879433-6ad2b56f0d87?q=80&w=1887&auto=format&fit=crop"/>
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong>Romanian Deadlift</strong>
+                <span class="badge">3 sets × 6–10 reps</span>
+              </div>
+              <div class="sub">Hinge; keep bar close; feel hamstrings.</div>
+            </div>
+          </div>
+          <div class="exercise">
+            <img alt="Walking lunge" src="https://images.unsplash.com/photo-1616279960646-4685a3f9a165?q=80&w=1974&auto=format&fit=crop"/>
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong>Walking Lunge</strong>
+                <span class="badge">3 sets × 10–12/leg</span>
+              </div>
+              <div class="sub">Long stride; upright torso.</div>
+            </div>
+          </div>
+          <div class="exercise">
+            <img alt="Leg press" src="https://images.unsplash.com/photo-1571731956672-f2b94d099244?q=80&w=1974&auto=format&fit=crop"/>
+            <div>
+              <div class="row" style="justify-content:space-between">
+                <strong>Leg Press</strong>
+                <span class="badge">3 sets × 10–15 reps</span>
+              </div>
+              <div class="sub">Full ROM; don't lock knees hard.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DIET PLAN -->
+  <section id="diet">
+    <div class="container">
+      <h2>Clean Diet Plan (Sample Week)</h2>
+      <p class="sub">~2,300–2,600 kcal/day. Adjust portions to your target calories.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab" data-day="1" aria-selected="true">Day 1</button>
+        <button class="tab" data-day="2">Day 2</button>
+        <button class="tab" data-day="3">Day 3</button>
+        <button class="tab" data-day="4">Day 4</button>
+        <button class="tab" data-day="5">Day 5</button>
+        <button class="tab" data-day="6">Day 6</button>
+        <button class="tab" data-day="7">Day 7</button>
+      </div>
+
+      <div class="card" id="diet-card">
+        <div class="pad">
+          <table aria-label="Diet table">
+            <thead><tr><th>Meal</th><th>Foods</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr></thead>
+            <tbody id="diet-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATORS -->
+  <section id="calcs">
+    <div class="container">
+      <h2>Protein & Calorie Calculators</h2>
+      <p class="sub">Estimate your daily needs and log foods with a per‑food macro database.</p>
+
+      <div class="grid grid-2">
+        <!-- Protein target -->
+        <div class="card">
+          <div class="pad">
+            <h3>Protein Target</h3>
+            <div class="row gap mt-10">
+              <label class="pill">Weight (kg)
+                <input id="pt-weight" class="input" type="number" min="20" max="250" step="0.1" placeholder="e.g. 70" />
+              </label>
+              <label class="pill">Goal
+                <select id="pt-goal" class="select">
+                  <option value="1.6">Cut / Fat loss (1.6 g/kg)</option>
+                  <option value="1.8" selected>Maintain (1.8 g/kg)</option>
+                  <option value="2.0">Recomp / Lean Gain (2.0 g/kg)</option>
+                  <option value="2.2">Bulk (2.2 g/kg)</option>
+                </select>
+              </label>
+            </div>
+            <div class="actions mt-10">
+              <button class="btn small primary" onclick="calcProteinTarget()">Calculate</button>
+              <button class="btn small" onclick="resetProteinTarget()">Reset</button>
+              <div id="pt-out" class="pill" aria-live="polite">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calorie / TDEE -->
+        <div class="card">
+          <div class="pad">
+            <h3>TDEE (Calories per day)</h3>
+            <div class="grid grid-3 mt-10">
+              <label class="pill">Sex
+                <select id="tdee-sex" class="select"><option>Male</option><option>Female</option></select>
+              </label>
+              <label class="pill">Age
+                <input id="tdee-age" class="input" type="number" min="12" max="90" placeholder="25" />
+              </label>
+              <label class="pill">Height (cm)
+                <input id="tdee-height" class="input" type="number" min="120" max="220" placeholder="175" />
+              </label>
+            </div>
+            <div class="grid grid-3 mt-10">
+              <label class="pill">Weight (kg)
+                <input id="tdee-weight" class="input" type="number" min="35" max="250" placeholder="70" />
+              </label>
+              <label class="pill">Activity
+                <select id="tdee-act" class="select">
+                  <option value="1.2">Sedentary</option>
+                  <option value="1.375">Lightly active</option>
+                  <option value="1.55" selected>Moderately active</option>
+                  <option value="1.725">Very active</option>
+                  <option value="1.9">Extra active</option>
+                </select>
+              </label>
+              <label class="pill">Goal
+                <select id="tdee-goal" class="select">
+                  <option value="-500">Cut (−500 kcal)</option>
+                  <option value="0" selected>Maintain</option>
+                  <option value="300">Lean bulk (+300 kcal)</option>
+                </select>
+              </label>
+            </div>
+            <div class="actions mt-10">
+              <button class="btn small primary" onclick="calcTDEE()">Calculate</button>
+              <button class="btn small" onclick="resetTDEE()">Reset</button>
+              <div id="tdee-out" class="pill" aria-live="polite">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Food logger -->
+      <div class="card mt-20">
+        <div class="pad">
+          <h3>Food Protein & Calorie Counter</h3>
+          <p class="sub">Search a food (per 100g values). Add grams to your meal, and we'll total protein & calories. Add custom foods if missing.</p>
+
+          <div class="row gap">
+            <div style="flex:2">
+              <input id="food-search" class="input" list="food-list" placeholder="Search e.g. chicken breast"/>
+              <datalist id="food-list"></datalist>
+            </div>
+            <div style="flex:1">
+              <input id="food-grams" class="input" type="number" min="1" max="2000" placeholder="Grams"/>
+            </div>
+            <button class="btn small primary" onclick="addFoodToMeal()">Add to meal</button>
+            <button class="btn small" onclick="openCustomFood()">Add custom food</button>
+            <span class="right pill" id="meal-date"></span>
+          </div>
+
+          <div class="mt-20">
+            <table>
+              <thead>
+                <tr><th>Food</th><th>Grams</th><th>Protein (g)</th><th>Calories</th><th></th></tr>
+              </thead>
+              <tbody id="meal-body"></tbody>
+              <tfoot>
+                <tr><th>Total</th><th id="total-g">0</th><th id="total-p">0</th><th id="total-c">0</th><th></th></tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="actions mt-10">
+            <button class="btn small" onclick="saveMeal()">Save meal</button>
+            <button class="btn small" onclick="loadMeal()">Load last</button>
+            <button class="btn small" onclick="clearMeal()">Clear</button>
+            <div class="pill" id="meal-msg">—</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container row">
+      <div>© <span id="year"></span> GYMER PULL. Built with a clean, white aesthetic.</div>
+      <a class="btn small" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- Tabs (workouts)
+    document.querySelectorAll('.tabs .tab[data-tab]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const name = btn.dataset.tab;
+        document.querySelectorAll('.tabs .tab[data-tab]').forEach(b=>b.classList.toggle('active', b===btn));
+        document.querySelectorAll('.tab-panel').forEach(p=>p.hidden = !p.id.endsWith(name));
+      })
+    });
+    // Activate PULL tab by default
+    document.querySelector('.tabs .tab[data-tab="pull"]').click();
+
+    // ---------- Diet plan data (per day)
+    const weeklyDiet = {
+      1: [
+        {meal:'Breakfast', foods:'Oats (80g), 1 scoop whey, banana', p:35, c:75, f:10},
+        {meal:'Snack', foods:'Greek yogurt (200g), berries', p:20, c:20, f:0},
+        {meal:'Lunch', foods:'Chicken breast (180g), rice (200g), salad', p:55, c:70, f:8},
+        {meal:'Snack', foods:'Almonds (25g)', p:5, c:5, f:14},
+        {meal:'Dinner', foods:'Salmon (150g), potatoes (250g), veggies', p:40, c:45, f:18},
+      ],
+      2: [
+        {meal:'Breakfast', foods:'Egg white omelette + 2 whole eggs, toast', p:40, c:30, f:15},
+        {meal:'Snack', foods:'Apple, peanut butter (20g)', p:5, c:30, f:10},
+        {meal:'Lunch', foods:'Lean beef (150g), quinoa (180g), greens', p:40, c:60, f:12},
+        {meal:'Snack', foods:'Cottage cheese (200g)', p:24, c:8, f:5},
+        {meal:'Dinner', foods:'Tofu stir‑fry (200g tofu) + rice', p:30, c:70, f:14},
+      ],
+      3: [
+        {meal:'Breakfast', foods:'Smoothie: whey, milk, oats, berries', p:35, c:60, f:8},
+        {meal:'Snack', foods:'Boiled eggs (3)', p:18, c:1, f:15},
+        {meal:'Lunch', foods:'Turkey (160g), pasta (200g), veggies', p:45, c:70, f:8},
+        {meal:'Snack', foods:'Protein bar', p:20, c:25, f:6},
+        {meal:'Dinner', foods:'Paneer (150g), chapati (3), salad', p:35, c:60, f:20},
+      ],
+      4: [
+        {meal:'Breakfast', foods:'Poha with peas + whey', p:30, c:70, f:8},
+        {meal:'Snack', foods:'Buttermilk (300ml), nuts (15g)', p:8, c:12, f:10},
+        {meal:'Lunch', foods:'Fish curry (150g), rice (200g)', p:35, c:70, f:15},
+        {meal:'Snack', foods:'Chana (roasted, 60g)', p:18, c:30, f:4},
+        {meal:'Dinner', foods:'Egg curry (4 eggs), chapati (2)', p:36, c:45, f:20},
+      ],
+      5: [
+        {meal:'Breakfast', foods:'Upma + whey', p:30, c:65, f:8},
+        {meal:'Snack', foods:'Lassi (250ml)', p:10, c:25, f:6},
+        {meal:'Lunch', foods:'Chicken (160g), sweet potato (250g)', p:45, c:55, f:8},
+        {meal:'Snack', foods:'Fruit bowl', p:3, c:30, f:1},
+        {meal:'Dinner', foods:'Dal (2 cups), rice (180g), veggies', p:30, c:75, f:10},
+      ],
+      6: [
+        {meal:'Breakfast', foods:'Idli (4) + sambar, whey', p:32, c:70, f:6},
+        {meal:'Snack', foods:'Sprouts chaat', p:12, c:20, f:3},
+        {meal:'Lunch', foods:'Paneer tikka (180g), brown rice (180g)', p:45, c:60, f:18},
+        {meal:'Snack', foods:'Banana + milk', p:10, c:40, f:4},
+        {meal:'Dinner', foods:'Chicken biryani (moderate portion)', p:35, c:70, f:15},
+      ],
+      7: [
+        {meal:'Breakfast', foods:'Dosa (2) + sambar, whey', p:32, c:70, f:8},
+        {meal:'Snack', foods:'Curd (200g) + honey', p:12, c:20, f:5},
+        {meal:'Lunch', foods:'Egg fried rice (4 eggs, 250g rice)', p:36, c:80, f:16},
+        {meal:'Snack', foods:'Peanuts (30g)', p:8, c:8, f:14},
+        {meal:'Dinner', foods:'Fish (150g) + chapati (3) + salad', p:35, c:60, f:12},
+      ],
+    };
+
+    function renderDiet(day=1){
+      const body = document.getElementById('diet-body');
+      body.innerHTML = weeklyDiet[day].map(r=>`<tr><td>${r.meal}</td><td>${r.foods}</td><td>${r.p} g</td><td>${r.c} g</td><td>${r.f} g</td></tr>`).join('');
+    }
+    renderDiet(1);
+    document.querySelectorAll('.tabs .tab[data-day]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.tabs .tab[data-day]').forEach(b=>b.classList.toggle('active', b===btn));
+        renderDiet(btn.dataset.day);
+      })
+    });
+    document.querySelector('.tabs .tab[data-day="1"]').classList.add('active');
+
+    // ---------- Macro DB (per 100g)
+    const FOOD_DB = {
+      "chicken breast": {protein:31, calories:165},
+      "egg": {protein:13, calories:155},
+      "egg white": {protein:11, calories:52},
+      "paneer": {protein:18, calories:265},
+      "tofu": {protein:8, calories:76},
+      "salmon": {protein:20, calories:208},
+      "tuna": {protein:24, calories:132},
+      "lean beef": {protein:26, calories:250},
+      "turkey": {protein:29, calories:189},
+      "prawns": {protein:24, calories:99},
+      "greek yogurt": {protein:10, calories:73},
+      "milk": {protein:3.4, calories:64},
+      "oats": {protein:13, calories:389},
+      "rice (white)": {protein:2.7, calories:130},
+      "rice (brown)": {protein:2.6, calories:123},
+      "quinoa": {protein:4.4, calories:120},
+      "pasta": {protein:5.0, calories:157},
+      "sweet potato": {protein:1.6, calories:86},
+      "potato": {protein:2, calories:77},
+      "banana": {protein:1.1, calories:89},
+      "apple": {protein:0.3, calories:52},
+      "berries (mixed)": {protein:1, calories:57},
+      "almonds": {protein:21, calories:579},
+      "peanuts": {protein:26, calories:567},
+      "peanut butter": {protein:25, calories:588},
+      "walnuts": {protein:15, calories:654},
+      "olive oil": {protein:0, calories:884},
+      "broccoli": {protein:2.8, calories:55},
+      "spinach": {protein:2.9, calories:23},
+      "carrot": {protein:0.9, calories:41},
+      "dal (lentils, cooked)": {protein:9, calories:116},
+      "chickpeas (cooked)": {protein:9, calories:164},
+      "kidney beans (cooked)": {protein:8.7, calories:127},
+      "sprouts (moong)": {protein:8, calories:105},
+      "chapati (wheat)": {protein:8.7, calories:297},
+      "idli": {protein:6.7, calories:146},
+      "dosa": {protein:3.9, calories:168},
+      "poha": {protein:2.6, calories:180},
+      "upma": {protein:3.4, calories:215},
+      "cottage cheese": {protein:11, calories:98},
+      "whey protein": {protein:80, calories:400},
+      "protein bar": {protein:25, calories:360}
+    };
+
+    // Populate datalist
+    const list = document.getElementById('food-list');
+    Object.keys(FOOD_DB).sort().forEach(name=>{
+      const opt = document.createElement('option');
+      opt.value = name; list.appendChild(opt);
+    });
+
+    // Food logger state
+    const meal = [];
+    function addFoodToMeal(){
+      const name = (document.getElementById('food-search').value||'').trim().toLowerCase();
+      const grams = parseFloat(document.getElementById('food-grams').value||'0');
+      if(!name || !grams || grams<=0){
+        flashMsg('Enter a food and grams', true); return;
+      }
+      let data = FOOD_DB[name];
+      if(!data){
+        // try to load custom from localStorage
+        const cf = JSON.parse(localStorage.getItem('CUSTOM_FOODS')||'{}');
+        data = cf[name];
+      }
+      if(!data){ flashMsg('Unknown food. Click "Add custom food" to define it.', true); return; }
+      const protein = +(data.protein * grams / 100).toFixed(1);
+      const calories = Math.round(data.calories * grams / 100);
+      meal.push({name, grams, protein, calories});
+      renderMeal();
+      document.getElementById('food-grams').value = '';
+    }
+    function renderMeal(){
+      const body = document.getElementById('meal-body');
+      body.innerHTML = meal.map((r,i)=>`<tr><td>${titleCase(r.name)}</td><td>${r.grams}</td><td>${r.protein}</td><td>${r.calories}</td><td><button class='btn small' onclick='removeItem(${i})'>Remove</button></td></tr>`).join('');
+      const totals = meal.reduce((a,b)=>({g:a.g+b.grams,p:a.p+b.protein,c:a.c+b.calories}),{g:0,p:0,c:0});
+      document.getElementById('total-g').textContent = Math.round(totals.g);
+      document.getElementById('total-p').textContent = totals.p.toFixed(1);
+      document.getElementById('total-c').textContent = Math.round(totals.c);
+    }
+    function removeItem(i){ meal.splice(i,1); renderMeal(); }
+    function saveMeal(){ localStorage.setItem('MEAL', JSON.stringify(meal)); flashMsg('Meal saved ✓'); }
+    function loadMeal(){ const m = JSON.parse(localStorage.getItem('MEAL')||'[]'); meal.splice(0,meal.length,...m); renderMeal(); flashMsg('Loaded last meal'); }
+    function clearMeal(){ meal.splice(0); renderMeal(); flashMsg('Cleared'); }
+
+    function openCustomFood(){
+      const name = prompt('Food name (per 100g):');
+      if(!name) return;
+      const protein = parseFloat(prompt('Protein per 100g (g):'));
+      const calories = parseFloat(prompt('Calories per 100g:'));
+      if(!protein && protein!==0 || !calories){ alert('Invalid numbers'); return; }
+      const cf = JSON.parse(localStorage.getItem('CUSTOM_FOODS')||'{}');
+      cf[name.toLowerCase()] = {protein, calories};
+      localStorage.setItem('CUSTOM_FOODS', JSON.stringify(cf));
+      const opt = document.createElement('option'); opt.value = name.toLowerCase(); list.appendChild(opt);
+      flashMsg('Custom food added ✓');
+    }
+
+    function titleCase(s){ return s.replace(/\w\S*/g, t=>t.charAt(0).toUpperCase()+t.slice(1)); }
+    function flashMsg(msg, bad){ const el = document.getElementById('meal-msg'); el.textContent = msg; el.style.color = bad? '#b91c1c':'#0f766e'; }
+
+    // ---------- Protein Target
+    function calcProteinTarget(){
+      const w = parseFloat(document.getElementById('pt-weight').value||'0');
+      const mult = parseFloat(document.getElementById('pt-goal').value);
+      if(!w){ document.getElementById('pt-out').textContent='Enter your weight'; return; }
+      const grams = Math.round(w * mult);
+      document.getElementById('pt-out').textContent = `${grams} g protein / day`;
+    }
+    function resetProteinTarget(){ document.getElementById('pt-weight').value=''; document.getElementById('pt-goal').value='1.8'; document.getElementById('pt-out').textContent='—'; }
+
+    // ---------- TDEE
+    function calcTDEE(){
+      const sex = document.getElementById('tdee-sex').value;
+      const age = parseFloat(document.getElementById('tdee-age').value||'0');
+      const h = parseFloat(document.getElementById('tdee-height').value||'0');
+      const w = parseFloat(document.getElementById('tdee-weight').value||'0');
+      const act = parseFloat(document.getElementById('tdee-act').value);
+      const adj = parseFloat(document.getElementById('tdee-goal').value);
+      if(!age||!h||!w){ document.getElementById('tdee-out').textContent='Fill age, height, weight'; return; }
+      // Mifflin-St Jeor
+      const bmr = sex==='Male' ? (10*w + 6.25*h - 5*age + 5) : (10*w + 6.25*h - 5*age - 161);
+      const tdee = Math.round(bmr * act) + adj;
+      document.getElementById('tdee-out').textContent = `${tdee} kcal / day`;
+    }
+    function resetTDEE(){['tdee-age','tdee-height','tdee-weight'].forEach(id=>document.getElementById(id).value=''); document.getElementById('tdee-act').value='1.55'; document.getElementById('tdee-goal').value='0'; document.getElementById('tdee-out').textContent='—';}
+
+    // Misc
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('meal-date').textContent = new Date().toLocaleDateString();
+  </script>
+</body>
+</html>
